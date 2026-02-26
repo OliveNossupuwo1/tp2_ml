@@ -1,0 +1,320 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║           📦 GUIDE D'INTÉGRATION - PARTIE 3 AJOUTÉE                          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+🎉 BONNE NOUVELLE !
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La Partie 3 a été AJOUTÉE à votre projet !
+Votre projet est maintenant 100% COMPLET avec les 3 parties !
+
+
+📦 CONTENU DU PROJET COMPLET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Votre dossier tp2_ml_project contient maintenant:
+
+✅ PARTIE 1 - CLASSIFICATION (Census)
+   • partie1_classification.py
+   • census.csv
+
+✅ PARTIE 2 - RÉGRESSION (Auto-MPG)
+   • partie2_regression.py
+   • auto-mpg.csv
+
+✅ PARTIE 3 - RÉGRESSION (House Prices) ⭐ NOUVEAU !
+   • partie3_house_prices.py
+   • PARTIE3_README.md (guide détaillé)
+
+✅ SCRIPTS D'EXÉCUTION
+   • run_all.py (exécute TOUT automatiquement, incluant Partie 3!)
+
+✅ DOCUMENTATION
+   • README.md (documentation générale)
+   • GUIDE_DEMARRAGE.txt (démarrage rapide)
+   • INSTRUCTIONS_COMPLETES.txt (instructions détaillées)
+   • PARTIE3_README.md (guide Partie 3)
+   • requirements.txt (dépendances)
+
+
+🗂️ STRUCTURE DU PROJET FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+tp2_ml_project/
+│
+├── 📄 README.md
+├── 📄 PARTIE3_README.md                ⭐ NOUVEAU
+├── 📄 GUIDE_DEMARRAGE.txt
+├── 📄 INSTRUCTIONS_COMPLETES.txt
+├── 📄 requirements.txt
+│
+├── 🐍 run_all.py                       ⭐ MIS À JOUR (inclut Partie 3)
+├── 🐍 partie1_classification.py
+├── 🐍 partie2_regression.py
+├── 🐍 partie3_house_prices.py          ⭐ NOUVEAU
+│
+├── 📊 census.csv
+├── 📊 auto-mpg.csv
+│
+└── [Fichiers générés après exécution:]
+    ├── 🤖 census.pkl + scaler_census.pkl
+    ├── 🤖 auto-mpg.pkl + scaler_auto_mpg.pkl
+    ├── 🤖 partie3_house_prices.pkl + partie3_scaler.pkl  ⭐ NOUVEAU
+    └── 📈 30+ graphiques PNG
+
+
+🚀 COMMENT UTILISER LA PARTIE 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 OPTION 1 : EXÉCUTER TOUT LE PROJET (RECOMMANDÉ)
+   
+   python run_all.py
+   
+   ✅ Exécute Partie 1 + Partie 2 + Partie 3 automatiquement
+   ⏱️  Durée totale: 10-25 minutes
+
+
+📌 OPTION 2 : EXÉCUTER SEULEMENT LA PARTIE 3
+   
+   python partie3_house_prices.py
+   
+   ✅ Exécute uniquement la Partie 3
+   ⏱️  Durée: 3-5 minutes
+
+
+🎯 CE QUE FAIT LA PARTIE 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 DATASET: California Housing
+   • 20,640 maisons en Californie
+   • 8 variables + 1 cible (Prix)
+   • Dataset intégré à scikit-learn (téléchargement automatique!)
+   • PAS besoin de fichier externe
+
+🤖 MODÈLES TESTÉS: 10 algorithmes
+   1. Linear Regression
+   2. Ridge
+   3. Lasso
+   4. ElasticNet
+   5. K-Nearest Neighbors
+   6. Decision Tree
+   7. Random Forest ⭐
+   8. Extra Trees
+   9. Gradient Boosting ⭐
+   10. SVR
+
+📈 ANALYSES:
+   • Exploration complète des données (9 visualisations)
+   • Matrice de corrélation
+   • Carte géographique des prix
+   • Comparaison des 10 modèles
+   • Analyse du meilleur modèle
+   • Prédictions vs Réalité
+   • Analyse des résidus
+   • Feature importance
+   • Optimisation (GridSearchCV)
+
+📁 SORTIES:
+   • 5 graphiques PNG haute qualité
+   • 2 modèles sauvegardés (.pkl)
+   • Résultats détaillés dans le terminal
+
+
+📊 RÉSULTATS ATTENDUS PARTIE 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 MEILLEUR MODÈLE (typiquement): Random Forest ou Gradient Boosting
+
+📈 PERFORMANCES TYPIQUES:
+   • R² Score: 0.80 - 0.85 (80-85% de variance expliquée)
+   • MAE: $30,000 - $45,000
+   • RMSE: $45,000 - $65,000
+   • Erreur relative: 15-20% du prix moyen
+
+🔝 TOP 3 VARIABLES IMPORTANTES:
+   1. MedInc (Revenu médian) - Corrélation forte avec prix
+   2. Latitude/Longitude - Localisation cruciale
+   3. AveRooms (Nombre de pièces) - Taille du logement
+
+
+📝 POUR VOTRE RAPPORT - PARTIE 3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Votre rapport doit inclure pour la Partie 3:
+
+✅ 1. INTRODUCTION
+   • Pourquoi California Housing?
+   • Objectif: prédire les prix des maisons
+   • Description du dataset (taille, origine, variables)
+
+✅ 2. EXPLORATION DES DONNÉES
+   • Statistiques descriptives
+   • Distribution des prix
+   • Corrélations entre variables
+   • Carte géographique (très visuel!)
+   • Insérer: partie3_01_exploration.png + partie3_02_correlation_matrix.png
+
+✅ 3. MÉTHODOLOGIE
+   • Préparation des données (normalisation)
+   • Séparation train/test (80/20)
+   • 10 modèles testés et pourquoi
+   • Métriques utilisées (MAE, RMSE, R²)
+
+✅ 4. RÉSULTATS
+   • Tableau comparatif des 10 modèles
+   • Meilleur modèle identifié
+   • Performances détaillées (R², MAE, RMSE)
+   • Insérer: partie3_03_models_comparison.png
+
+✅ 5. ANALYSE DU MEILLEUR MODÈLE
+   • Prédictions vs Valeurs réelles
+   • Analyse des résidus (le modèle sur/sous-estime?)
+   • Distribution des erreurs
+   • Insérer: partie3_04_best_model_analysis.png
+
+✅ 6. VARIABLES IMPORTANTES
+   • Quelles variables influencent le plus le prix?
+   • Interprétation économique/géographique
+   • Insérer: partie3_05_feature_importance.png
+
+✅ 7. DISCUSSION
+   • Forces du modèle
+   • Limites et erreurs typiques
+   • Où le modèle échoue (quand? pourquoi?)
+   • Améliorations possibles
+
+✅ 8. COMPARAISON AVEC PARTIES 1 & 2
+   • Similitudes dans l'approche
+   • Différences (classification vs régression)
+   • Modèles qui marchent bien partout
+   • Leçons apprises
+
+✅ 9. CONCLUSION
+   • Synthèse des résultats
+   • Applicabilité réelle du modèle
+   • Ce que vous avez appris
+
+
+🔍 DIFFÉRENCES AVEC PARTIES 1 & 2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 PARTIE 1 (Census):
+   ✓ Classification binaire (>50K vs <=50K)
+   ✓ 74,000 lignes
+   ✓ Métriques: Accuracy, AUC, ROC
+   ✓ 4 modèles principaux testés
+
+📊 PARTIE 2 (Auto-MPG):
+   ✓ Régression (prédire MPG)
+   ✓ 398 voitures
+   ✓ Comparaison avec/sans normalisation
+   ✓ 8 modèles testés
+
+📊 PARTIE 3 (House Prices): ⭐
+   ✓ Régression (prédire prix)
+   ✓ 20,640 maisons
+   ✓ 10 modèles testés (le plus complet!)
+   ✓ Visualisation géographique
+   ✓ Optimisation avec GridSearch
+   ✓ Feature importance détaillée
+
+
+💡 POINTS CLÉS POUR VOTRE ANALYSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔹 INTERPRÉTATION R² = 0.82
+   → "Notre modèle explique 82% de la variance des prix immobiliers.
+      Cela signifie qu'il capture bien les facteurs principaux (revenu,
+      localisation, taille), mais 18% reste inexpliqué, probablement
+      dû à des facteurs non mesurés comme la qualité de construction
+      ou la proximité des commodités."
+
+🔹 INTERPRÉTATION MAE = $35,000
+   → "En moyenne, notre modèle se trompe de $35,000 sur le prix d'une
+      maison. Sur un prix moyen de $206,000, cela représente une erreur
+      relative de 17%, ce qui est acceptable pour un problème de
+      prédiction immobilière où de nombreux facteurs sont inconnus."
+
+🔹 VARIABLES IMPORTANTES
+   → "Le revenu médian (MedInc) est de loin la variable la plus importante,
+      confirmant l'intuition économique que les quartiers riches ont des
+      maisons plus chères. La localisation (Lat/Long) est également cruciale,
+      reflétant l'adage immobilier: 'location, location, location!'"
+
+
+⚙️ DÉPANNAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ Le dataset se télécharge automatiquement?
+✅ OUI! California Housing est intégré à scikit-learn.
+   Le script le télécharge automatiquement (via fetch_california_housing).
+   Pas besoin de fichier externe!
+
+❓ Ça prend combien de temps?
+✅ Partie 3 seule: 3-5 minutes
+   Tout le projet (run_all.py): 10-25 minutes total
+
+❓ J'ai des erreurs d'import?
+✅ Exécutez: pip install -r requirements.txt
+   Toutes les bibliothèques nécessaires sont listées
+
+❓ Les graphiques ne s'affichent pas?
+✅ Normal! Ils sont sauvegardés en PNG dans le dossier
+   Ouvrez les fichiers partie3_*.png pour les voir
+
+
+📋 CHECKLIST FINALE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Avant de soumettre votre TP, vérifiez:
+
+□ Les 3 parties ont été exécutées avec succès
+□ Partie 1: 17 graphiques + 2 modèles .pkl générés
+□ Partie 2: 7 graphiques + 2 modèles .pkl générés
+□ Partie 3: 5 graphiques + 2 modèles .pkl générés ⭐
+□ Total: 29+ graphiques et 6 modèles .pkl
+□ Rapport PDF rédigé avec:
+   □ Introduction générale
+   □ Partie 1 complète (Census)
+   □ Partie 2 complète (Auto-MPG)
+   □ Partie 3 complète (House Prices) ⭐
+   □ Comparaison entre les 3 parties
+   □ Conclusion générale
+□ Code Python bien commenté joint
+□ Tout compressé en .zip
+□ Fichier nommé: NOM_PRENOM_TP2.zip
+
+
+🎓 CONSEILS FINAUX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Ce qui fait un excellent rapport:
+
+1. CLARTÉ: Expliquez simplement, même concepts complexes
+2. VISUELS: Intégrez TOUS les graphiques avec légendes
+3. ANALYSE: Interprétez les chiffres, ne les listez pas juste
+4. CRITIQUE: Discutez limites et améliorations possibles
+5. PERSONNEL: Ajoutez vos observations et apprentissages
+6. COMPARATIF: Comparez les 3 parties (similitudes, différences)
+7. CONCLUSION: Synthèse de ce que vous avez appris
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🎉 PROJET 100% COMPLET AVEC 3 PARTIES! 🎉                       ║
+║                                                                              ║
+║                  Il ne reste plus qu'à exécuter                              ║
+║                       python run_all.py                                      ║
+║                  et rédiger votre rapport!                                   ║
+║                                                                              ║
+║                     📧 BONNE CHANCE! 🚀                                      ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+© 2025-2026 - Licence MTQ 3ème année
+Université Saint Jean - École de Management
+Cours: Introduction à l'Intelligence Artificielle

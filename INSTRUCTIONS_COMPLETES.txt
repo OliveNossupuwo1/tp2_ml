@@ -1,0 +1,331 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║        ✅ PROJET TP2 - MACHINE LEARNING PRÊT À L'EXÉCUTION ✅                ║
+║                                                                              ║
+║                  Implémentation et Déploiement des Modèles ML                ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+📦 CONTENU DU PROJET
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Votre projet contient 8 fichiers principaux:
+
+✅ FICHIERS DE CODE (Python):
+   1. run_all.py                     ← 🎯 SCRIPT PRINCIPAL (exécutez celui-ci!)
+   2. partie1_classification.py      ← Classification sur Census
+   3. partie2_regression.py          ← Régression sur Auto-MPG
+
+✅ FICHIERS DE DONNÉES:
+   4. census.csv                     ← Dataset Classification (15 MB, 74K lignes)
+   5. auto-mpg.csv                   ← Dataset Régression (18 KB, 398 lignes)
+
+✅ FICHIERS DE DOCUMENTATION:
+   6. README.md                      ← Documentation complète du projet
+   7. GUIDE_DEMARRAGE.txt            ← Guide de démarrage rapide
+   8. requirements.txt               ← Dépendances Python
+
+
+🚀 COMMENT DÉMARRER (3 ÉTAPES SIMPLES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 ÉTAPE 1: Installer les dépendances
+   
+   Ouvrez un terminal dans le dossier tp2_ml_project et exécutez:
+   
+   pip install -r requirements.txt
+   
+   ⏱️ Temps: ~1-2 minutes
+
+
+📌 ÉTAPE 2: Exécuter le projet
+   
+   Dans le même terminal, exécutez:
+   
+   python run_all.py
+   
+   ⏱️ Temps: ~5-15 minutes (selon votre machine)
+   
+   LE SCRIPT VA:
+   ✓ Exécuter automatiquement la Partie 1 (Classification)
+   ✓ Exécuter automatiquement la Partie 2 (Régression)
+   ✓ Générer 24+ graphiques PNG
+   ✓ Sauvegarder 4 modèles .pkl
+   ✓ Afficher tous les résultats dans le terminal
+
+
+📌 ÉTAPE 3: Consulter les résultats
+   
+   Après l'exécution, vous trouverez dans le dossier:
+   
+   📊 24+ GRAPHIQUES PNG:
+      - 17 graphiques pour la Partie 1
+      - 7 graphiques pour la Partie 2
+   
+   🤖 4 MODÈLES SAUVEGARDÉS:
+      - census.pkl + scaler_census.pkl
+      - auto-mpg.pkl + scaler_auto_mpg.pkl
+
+
+📊 CE QUE FAIT LA PARTIE 1 (CLASSIFICATION)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 Objectif: Prédire si le revenu est >50K$ ou ≤50K$
+
+📋 Étapes:
+   A. Exploration des données (pairplot, corrélations, distributions)
+   B. Validation croisée (GridSearchCV sur arbres de décision)
+   C. Bagging et Random Forest (optimisation de B et p)
+   D. Gradient Boosting (early stopping, optimisation complète)
+   E. Sélection de variables (feature importance)
+   F. Courbes ROC et calcul AUC
+
+🤖 Modèles testés:
+   • K-Nearest Neighbors (KNN)
+   • Decision Tree
+   • Random Forest
+   • Gradient Boosting
+
+📈 Résultats attendus:
+   • Score R² > 0.85
+   • AUC > 0.90
+   • 17 graphiques générés
+   • Meilleur modèle sauvegardé en census.pkl
+
+
+📊 CE QUE FAIT LA PARTIE 2 (RÉGRESSION)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 Objectif: Prédire la consommation MPG d'une voiture
+
+📋 Étapes:
+   • Exploration et nettoyage des données
+   • KNN sans normalisation (étude de l'influence de k)
+   • Normalisation StandardScaler
+   • KNN avec normalisation (comparaison)
+   • Test de 8 algorithmes de régression
+   • Analyse des résidus
+
+🤖 Modèles testés:
+   • KNN, Linear Regression, Ridge, Lasso
+   • Decision Tree, Random Forest
+   • Gradient Boosting, SVR
+
+📏 Métriques utilisées:
+   • MAE (Mean Absolute Error)
+   • MSE (Mean Squared Error)
+   • RMSE (Root MSE)
+   • R² (coefficient de détermination)
+
+📈 Résultats attendus:
+   • Score R² > 0.85
+   • MAE < 3 mpg
+   • 7 graphiques générés
+   • Meilleur modèle sauvegardé en auto-mpg.pkl
+
+
+💡 EXPLICATIONS PÉDAGOGIQUES CLÉS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔹 POURQUOI NORMALISER?
+   KNN utilise des distances euclidiennes. Sans normalisation, les variables
+   avec de grandes valeurs (ex: weight=3000) dominent celles avec de petites
+   valeurs (ex: cylinders=4). La normalisation met toutes les variables sur
+   la même échelle (moyenne=0, écart-type=1).
+
+🔹 DIFFÉRENCE BAGGING vs RANDOM FOREST?
+   • BAGGING: Utilise TOUTES les variables à chaque split
+   • RANDOM FOREST: Utilise un SOUS-ENSEMBLE de p variables par split
+   → Random Forest ajoute plus de diversité entre les arbres
+
+🔹 C'EST QUOI GRADIENT BOOSTING?
+   Apprentissage séquentiel: chaque arbre corrige les erreurs du précédent.
+   Plus lent mais souvent plus performant que Random Forest.
+
+🔹 INTERPRÉTATION DU R²?
+   R² = 0.85 signifie: "Le modèle explique 85% de la variance des données"
+   • R² proche de 1 = excellent
+   • R² proche de 0 = mauvais
+   • R² négatif = pire qu'un modèle constant
+
+
+🎨 CARACTÉRISTIQUES DES GRAPHIQUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Tous les graphiques sont:
+   • Haute résolution (300 DPI)
+   • Couleurs professionnelles (palette Seaborn)
+   • Annotations claires et valeurs affichées
+   • Légendes explicatives
+   • Titres en gras
+
+🎨 Palette de couleurs utilisée:
+   • #4ECDC4 (turquoise) - Train/positif
+   • #FF6B6B (rouge corail) - Test/négatif
+   • #95E1D3 (vert menthe) - Neutre
+   • #F38181 (rose saumon) - Accent
+   • #FFD700 (or) - Meilleur modèle
+
+
+📋 LIVRABLES POUR LE RAPPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pour votre rapport PDF, incluez:
+
+📄 PARTIE 1:
+   ✓ Questions Section A (nombre de classes, features, instances...)
+   ✓ Graphiques d'exploration (pairplot, corrélations)
+   ✓ Résultats KNN (influence de k)
+   ✓ Comparaison des modèles
+   ✓ Résultats validation croisée
+   ✓ Bagging et Random Forest (optimisation)
+   ✓ Gradient Boosting (early stopping)
+   ✓ Feature importance
+   ✓ Courbes ROC et AUC
+   ✓ Conclusion sur le meilleur modèle
+
+📄 PARTIE 2:
+   ✓ Exploration des données
+   ✓ Gestion des valeurs manquantes
+   ✓ KNN sans normalisation (influence de k)
+   ✓ Effet de la normalisation
+   ✓ KNN avec normalisation
+   ✓ Comparaison de tous les modèles
+   ✓ Analyse prédictions vs réalité
+   ✓ Analyse des résidus
+   ✓ Conclusion sur le meilleur modèle
+
+📄 PARTIE 3 (À FAIRE):
+   ✓ Description du dataset choisi
+   ✓ Votre méthodologie
+   ✓ Résultats et visualisations
+   ✓ Déploiement (optionnel)
+
+
+⚙️ CONFIGURATION TECHNIQUE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💻 Prérequis:
+   • Python 3.8+ (recommandé: 3.9 ou 3.10)
+   • 4 GB RAM minimum (8 GB recommandé)
+   • 500 MB espace disque libre
+
+📦 Bibliothèques utilisées:
+   • numpy (manipulation de tableaux)
+   • pandas (manipulation de données)
+   • matplotlib (visualisation)
+   • seaborn (visualisation avancée)
+   • scikit-learn (machine learning)
+
+🔧 Paramètres importants:
+   • random_state=42 partout (reproductibilité)
+   • test_size=0.2 (20% données de test)
+   • cv=5 (validation croisée 5-fold)
+
+
+⏱️ TEMPS D'EXÉCUTION ESTIMÉS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Machine lente (2 cœurs, 4GB RAM):
+   • Partie 1: ~10-15 minutes
+   • Partie 2: ~3-5 minutes
+   • Total: ~15-20 minutes
+
+Machine moyenne (4 cœurs, 8GB RAM):
+   • Partie 1: ~5-8 minutes
+   • Partie 2: ~2-3 minutes
+   • Total: ~8-12 minutes
+
+Machine rapide (8+ cœurs, 16GB+ RAM):
+   • Partie 1: ~3-5 minutes
+   • Partie 2: ~1-2 minutes
+   • Total: ~5-7 minutes
+
+
+🐛 DÉPANNAGE RAPIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Erreur "No module named 'sklearn'"
+   ✅ Solution: pip install scikit-learn
+
+❌ Erreur "No module named 'seaborn'"
+   ✅ Solution: pip install seaborn
+
+❌ Erreur "Memory Error"
+   ✅ Solution: Réduire n_estimators dans les modèles
+
+❌ Les graphiques ne s'affichent pas
+   ✅ Solution: C'est normal! Ils sont sauvegardés en PNG
+
+❌ Exécution très lente
+   ✅ Solution: C'est normal pour GridSearchCV. Patientez...
+
+
+✉️ SOUMISSION DU TP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 Date limite: 31 Janvier 2026 à 23h59
+
+📦 Créez un fichier ZIP nommé: NOM_PRENOM_TP2.zip
+
+Contenu du ZIP:
+   📄 Rapport_TP2.pdf          ← Rapport avec analyses et graphiques
+   📁 code/                    ← Tous les scripts .py
+   📁 graphiques/              ← Tous les PNG générés
+   📁 modeles/                 ← Les fichiers .pkl
+   📁 partie3/                 ← Votre travail personnel
+
+📧 Envoyez par email à votre enseignant
+
+
+📚 RESSOURCES UTILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Documentation officielle:
+   🔗 scikit-learn: https://scikit-learn.org/stable/
+   🔗 pandas: https://pandas.pydata.org/docs/
+   🔗 matplotlib: https://matplotlib.org/
+   🔗 seaborn: https://seaborn.pydata.org/
+
+Datasets pour Partie 3:
+   🔗 Kaggle: https://www.kaggle.com/datasets
+   🔗 UCI ML Repository: https://archive.ics.uci.edu/ml/
+
+
+✅ CHECKLIST FINALE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Avant de soumettre, vérifiez:
+
+□ Partie 1 exécutée avec succès
+□ Partie 2 exécutée avec succès
+□ Tous les graphiques PNG générés (24+)
+□ Tous les modèles .pkl créés (4)
+□ Partie 3 complétée (dataset personnel)
+□ Rapport PDF rédigé avec:
+   □ Introduction
+   □ Partie 1 avec graphiques et analyses
+   □ Partie 2 avec graphiques et analyses
+   □ Partie 3 avec votre travail
+   □ Conclusion
+□ Code Python bien commenté
+□ Tout compressé en .zip
+□ Nom du fichier correct: NOM_PRENOM_TP2.zip
+□ Email envoyé avant deadline
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║               🎓 VOUS AVEZ TOUT CE QU'IL FAUT! 🎓                            ║
+║                                                                              ║
+║              Il ne reste plus qu'à exécuter run_all.py                       ║
+║                                                                              ║
+║                       📧 BONNE CHANCE! 🚀                                    ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+© 2025-2026 - Licence MTQ 3ème année
+Université Saint Jean - École de Management
+Cours: Introduction à l'Intelligence Artificielle

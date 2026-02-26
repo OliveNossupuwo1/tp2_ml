@@ -1,0 +1,143 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    🚀 GUIDE DE DÉMARRAGE RAPIDE 🚀                           ║
+║                    TP2 - Machine Learning Project                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📌 ÉTAPE 1: INSTALLATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ouvrez un terminal dans le dossier du projet et tapez:
+
+    pip install -r requirements.txt
+
+⏱️  Durée: ~1-2 minutes
+
+
+📌 ÉTAPE 2: EXÉCUTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 OPTION RECOMMANDÉE - Tout exécuter automatiquement:
+
+    python run_all.py
+
+⏱️  Durée: ~5-15 minutes
+✅ Exécute Partie 1 + Partie 2 automatiquement
+
+
+🎯 OPTION ALTERNATIVE - Exécuter séparément:
+
+    python partie1_classification.py     # Partie 1 uniquement (5-10 min)
+    python partie2_regression.py         # Partie 2 uniquement (2-5 min)
+
+
+📌 ÉTAPE 3: VÉRIFICATION DES RÉSULTATS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Après l'exécution, vous devriez voir:
+
+📁 Modèles générés:
+   ✓ census.pkl             (Modèle optimal Partie 1)
+   ✓ scaler_census.pkl      (Scaler Partie 1)
+   ✓ auto-mpg.pkl           (Modèle optimal Partie 2)
+   ✓ scaler_auto_mpg.pkl    (Scaler Partie 2)
+
+📊 Graphiques générés:
+   ✓ 17 fichiers PNG pour la Partie 1
+   ✓ 7 fichiers PNG pour la Partie 2
+
+
+📌 ÉTAPE 4: CONSULTER LES RÉSULTATS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Ouvrez les fichiers PNG pour voir les visualisations
+2. Consultez les sorties console pour les métriques détaillées
+3. Utilisez les modèles .pkl pour faire des prédictions
+
+
+📌 STRUCTURE DES FICHIERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+tp2_ml_project/
+│
+├── 📄 README.md                     ← Documentation complète
+├── 📄 GUIDE_DEMARRAGE.txt           ← Ce fichier
+├── 📄 requirements.txt              ← Dépendances Python
+│
+├── 🐍 run_all.py                    ← SCRIPT PRINCIPAL
+├── 🐍 partie1_classification.py
+├── 🐍 partie2_regression.py
+│
+├── 📊 census.csv                    ← Données Partie 1
+├── 📊 auto-mpg.csv                  ← Données Partie 2
+│
+└── 📈 *.png                         ← Graphiques (générés)
+└── 🤖 *.pkl                         ← Modèles (générés)
+
+
+📌 QUESTIONS FRÉQUENTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ L'exécution est très lente, est-ce normal?
+✅ Oui! Les GridSearchCV et Random Forest prennent du temps.
+   Partie 1 peut prendre 10-15 minutes sur des machines lentes.
+
+❓ Erreur "Module not found"?
+✅ Exécutez: pip install -r requirements.txt
+
+❓ Les graphiques ne s'affichent pas?
+✅ Les graphiques sont sauvegardés en PNG, pas affichés à l'écran.
+   Ouvrez les fichiers .png avec un visualiseur d'images.
+
+❓ Comment utiliser les modèles sauvegardés?
+✅ Exemple:
+   ```python
+   import pickle
+   with open('census.pkl', 'rb') as f:
+       model = pickle.load(f)
+   # Faire des prédictions: model.predict(X)
+   ```
+
+❓ Que faire pour la Partie 3?
+✅ 1. Choisir un dataset personnel (Kaggle, UCI)
+   2. Adapter les scripts Partie 1 ou 2
+   3. Créer un déploiement Streamlit
+   4. Documenter dans le rapport
+
+
+📌 LIVRABLES FINAUX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Pour soumettre votre TP, créez un fichier ZIP contenant:
+
+📦 NOM_PRENOM_TP2.zip
+   │
+   ├── 📄 Rapport_TP2.pdf         ← Rapport avec graphiques et analyses
+   ├── 📁 code/                   ← Tous les scripts Python
+   ├── 📁 graphiques/             ← Tous les PNG générés
+   ├── 📁 modeles/                ← Tous les .pkl
+   └── 📁 partie3/                ← Votre travail personnel
+
+
+📌 DEADLINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 31 Janvier 2026 à 23h59
+📧 Par email à votre enseignant
+
+
+📌 SUPPORT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔗 Documentation scikit-learn: https://scikit-learn.org/
+🔗 Matplotlib gallery: https://matplotlib.org/stable/gallery/
+🔗 Seaborn examples: https://seaborn.pydata.org/examples/
+
+Pour des questions spécifiques, consultez:
+- Les commentaires dans les scripts Python
+- Le fichier README.md
+- La documentation officielle des bibliothèques
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         🎓 BONNE CHANCE! 🎓                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
