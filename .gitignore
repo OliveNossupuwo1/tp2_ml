@@ -20,3 +20,6 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Modeles trop volumineux pour GitHub (>100MB)
+partie3_house_prices.pkl
