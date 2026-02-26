@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP2 ML - Prédictions Machine Learning</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-orange: #FF6B35;
+            --primary-orange-light: #FF8C5A;
+            --primary-orange-dark: #E55A2B;
+            --accent-blue: #4A90D9;
+            --accent-blue-light: #6BA3E0;
+            --accent-green: #2ECC71;
+            --accent-green-light: #58D68D;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --medium-gray: #E9ECEF;
+            --dark-gray: #495057;
+            --text-dark: #2C3E50;
+            --text-medium: #5D6D7E;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-gray) 100%);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 30px 25px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%);
+            color: white;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .sidebar-logo h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 15px;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 25px;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-medium);
+            padding: 0 10px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-orange);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .nav-item:hover {
+            background: var(--medium-gray);
+            transform: translateX(5px);
+        }
+
+        .nav-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(255,107,53,0.15) 0%, rgba(255,107,53,0.05) 100%);
+            color: var(--primary-orange);
+        }
+
+        .nav-item.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item span {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--accent-green);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--medium-gray);
+            text-align: center;
+        }
+
+        .sidebar-footer p {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+        }
+
+        .sidebar-footer .author {
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            margin-bottom: 35px;
+        }
+
+        .page-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header h2 i {
+            color: var(--primary-orange);
+        }
+
+        .page-header p {
+            color: var(--text-medium);
+            font-size: 1.05rem;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255,107,53,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title i {
+            color: var(--accent-blue);
+        }
+
+        .card-badge {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-light) 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ========== STATS GRID ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .stat-card.orange::before { background: var(--primary-orange); }
+        .stat-card.blue::before { background: var(--accent-blue); }
+        .stat-card.green::before { background: var(--accent-green); }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .stat-card.orange .stat-icon {
+            background: rgba(255,107,53,0.15);
+            color: var(--primary-orange);
+        }
+
+        .stat-card.blue .stat-icon {
+            background: rgba(74,144,217,0.15);
+            color: var(--accent-blue);
+        }
+
+        .stat-card.green .stat-icon {
+            background: rgba(46,204,113,0.15);
+            color: var(--accent-green);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* ========== MODEL CARDS ========== */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .model-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .model-card.census::after { background: linear-gradient(90deg, var(--primary-orange), var(--primary-orange-light)); }
+        .model-card.auto::after { background: linear-gradient(90deg, var(--accent-blue), var(--accent-blue-light)); }
+        .model-card.housing::after { background: linear-gradient(90deg, var(--accent-green), var(--accent-green-light)); }
+
+        .model-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .model-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .model-card.census .model-icon {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            color: white;
+        }
+
+        .model-card.auto .model-icon {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light));
+            color: white;
+        }
+
+        .model-card.housing .model-icon {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-light));
+            color: white;
+        }
+
+        .model-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .model-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .model-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .model-meta-item {
+            text-align: center;
+        }
+
+        .model-meta-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .model-meta-label {
+            font-size: 0.75rem;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== FORMS ========== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .form-section {
+            background: var(--light-gray);
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .form-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section-title i {
+            color: var(--primary-orange);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 4px rgba(255,107,53,0.15);
+        }
+
+        .slider-container {
+            position: relative;
+        }
+
+        .slider-value {
+            position: absolute;
+            right: 0;
+            top: -5px;
+            background: var(--primary-orange);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--medium-gray);
+            outline: none;
+            margin-top: 15px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255,107,53,0.4);
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.45);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 2px solid var(--medium-gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(46,204,113,0.35);
+        }
+
+        /* ========== RESULTS ========== */
+        .result-container {
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-main {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-main::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        .result-main.success {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-light));
+        }
+
+        .result-main.info {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light));
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .result-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .result-detail-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .result-detail-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .result-detail-label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        /* ========== CHATBOT ========== */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1100;
+        }
+
+        .chatbot-toggle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(255,107,53,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-toggle i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 500px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideIn 0.3s ease;
+        }
+
+        .chatbot-window.open {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-orange-light));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chatbot-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chatbot-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .chatbot-info span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chatbot-close {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: var(--light-gray);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-message.bot {
+            flex-direction: row;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-message.bot .message-avatar {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .chat-message.user .message-avatar {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.bot .message-bubble {
+            background: var(--white);
+            color: var(--text-dark);
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-message.user .message-bubble {
+            background: var(--accent-blue);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            padding: 15px 20px;
+            display: flex;
+            gap: 12px;
+            background: var(--white);
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary-orange);
+        }
+
+        .chatbot-input button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-orange);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chatbot-input button:hover {
+            background: var(--primary-orange-dark);
+            transform: scale(1.1);
+        }
+
+        .quick-questions {
+            padding: 10px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--light-gray);
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .quick-question {
+            padding: 6px 14px;
+            background: var(--white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quick-question:hover {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        /* ========== TABLE ========== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-orange-light));
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--medium-gray);
+            color: var(--text-dark);
+        }
+
+        tr:hover {
+            background: var(--light-gray);
+        }
+
+        /* ========== LOADING ========== */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--medium-gray);
+            border-top-color: var(--primary-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--primary-orange);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== ALERTS ========== */
+        .alert {
+            padding: 18px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-info {
+            background: rgba(74,144,217,0.15);
+            border-left: 4px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .alert-success {
+            background: rgba(46,204,113,0.15);
+            border-left: 4px solid var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .alert-warning {
+            background: rgba(255,107,53,0.15);
+            border-left: 4px solid var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .alert i {
+            font-size: 1.3rem;
+        }
+
+        /* ========== CHART ========== */
+        .chart-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 25px;
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-title i {
+            color: var(--primary-orange);
+        }
+
+        /* ========== IMAGE GALLERY ========== */
+        .gallery-section {
+            margin-top: 30px;
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gallery-title i {
+            color: var(--primary-orange);
+        }
+
+        .gallery-count {
+            background: var(--primary-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-title {
+            padding: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-align: center;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .gallery-loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-medium);
+        }
+
+        .gallery-loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        .gallery-empty {
+            text-align: center;
+            padding: 40px;
+            background: var(--light-gray);
+            border-radius: 14px;
+            color: var(--text-medium);
+        }
+
+        .gallery-empty i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--medium-gray);
+        }
+
+        /* Modal pour afficher l'image en grand */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-modal.show {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-modal-close:hover {
+            color: var(--primary-orange);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-robot"></i>
+                <h1>TP2 ML</h1>
+            </div>
+            <p class="sidebar-subtitle">Machine Learning Predictions</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <p class="nav-section-title">Navigation</p>
+                <div class="nav-item active" onclick="showPage('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-section-title">Résultats TP</p>
+                <div class="nav-item" onclick="showPage('partie1')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Partie 1: Census</span>
+                </div>
+                <div class="nav-item" onclick="showPage('partie2')">
+                    <i class="fas fa-gas-pump"></i>
+                    <span>Partie 2: Auto-MPG</span>
+                </div>
+                <div class="nav-item" onclick="showPage('partie3')">
+                    <i class="fas fa-home"></i>
+                    <span>Partie 3: Housing</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-section-title">Prédictions</p>
+                <div class="nav-item" onclick="showPage('predict-census')">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Classification Revenu</span>
+                    <span class="nav-badge">ML</span>
+                </div>
+                <div class="nav-item" onclick="showPage('predict-auto')">
+                    <i class="fas fa-car"></i>
+                    <span>Consommation Auto</span>
+                    <span class="nav-badge">ML</span>
+                </div>
+                <div class="nav-item" onclick="showPage('predict-housing')">
+                    <i class="fas fa-building"></i>
+                    <span>Prix Immobilier</span>
+                    <span class="nav-badge">ML</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-section-title">Plus</p>
+                <div class="nav-item" onclick="showPage('compare')">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Comparaison</span>
+                </div>
+                <div class="nav-item" onclick="showPage('about')">
+                    <i class="fas fa-info-circle"></i>
+                    <span>À propos</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Développé par</p>
+            <p class="author">NOSSUPUWO Olive</p>
+            <p>Février 2026</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- HOME PAGE -->
+        <div class="page active" id="page-home">
+            <div class="page-header">
+                <h2><i class="fas fa-rocket"></i> Bienvenue sur TP2 ML</h2>
+                <p>Application de démonstration des modèles de Machine Learning</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card orange">
+                    <div class="stat-icon"><i class="fas fa-brain"></i></div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Modèles Déployés</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="stat-value">22</div>
+                    <div class="stat-label">Algorithmes Testés</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon"><i class="fas fa-database"></i></div>
+                    <div class="stat-value">95K</div>
+                    <div class="stat-label">Données Traitées</div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Sélectionnez un modèle ci-dessous pour commencer vos prédictions ML</span>
+            </div>
+
+            <h3 style="margin-bottom: 25px; color: var(--text-dark);">
+                <i class="fas fa-cubes" style="color: var(--primary-orange);"></i>
+                Modèles Disponibles
+            </h3>
+
+            <div class="models-grid">
+                <div class="model-card census" onclick="showPage('predict-census')">
+                    <div class="model-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <h3>Classification Revenu</h3>
+                    <p>Prédire si le revenu d'une zone est supérieur à 50K$ basé sur les données démographiques du Census.</p>
+                    <div class="model-meta">
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">87%</div>
+                            <div class="model-meta-label">Accuracy</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">74K</div>
+                            <div class="model-meta-label">Données</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">29</div>
+                            <div class="model-meta-label">Features</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card auto" onclick="showPage('predict-auto')">
+                    <div class="model-icon"><i class="fas fa-car"></i></div>
+                    <h3>Consommation Auto</h3>
+                    <p>Prédire la consommation de carburant (MPG) d'un véhicule basé sur ses caractéristiques techniques.</p>
+                    <div class="model-meta">
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">0.88</div>
+                            <div class="model-meta-label">R² Score</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">398</div>
+                            <div class="model-meta-label">Données</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">7</div>
+                            <div class="model-meta-label">Features</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-card housing" onclick="showPage('predict-housing')">
+                    <div class="model-icon"><i class="fas fa-home"></i></div>
+                    <h3>Prix Immobilier</h3>
+                    <p>Prédire le prix médian des maisons en Californie basé sur les caractéristiques du quartier.</p>
+                    <div class="model-meta">
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">0.82</div>
+                            <div class="model-meta-label">R² Score</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">20K</div>
+                            <div class="model-meta-label">Données</div>
+                        </div>
+                        <div class="model-meta-item">
+                            <div class="model-meta-value">8</div>
+                            <div class="model-meta-label">Features</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARTIE 1 PAGE -->
+        <div class="page" id="page-partie1">
+            <div class="page-header">
+                <h2><i class="fas fa-chart-pie"></i> Partie 1: Classification Census</h2>
+                <p>Résultats et réponses aux questions du TP</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-question-circle"></i> Questions & Réponses</h3>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--primary-orange); margin-bottom: 10px;">Q1: Combien de classes contient le dataset ?</h4>
+                    <p><strong>2 classes :</strong> Revenu ≤ 50K$ (60%) et Revenu > 50K$ (40%)</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--primary-orange); margin-bottom: 10px;">Q2: Combien de caractéristiques descriptives ?</h4>
+                    <p><strong>29 features :</strong> Variables démographiques, économiques, professionnelles et de transport</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--primary-orange); margin-bottom: 10px;">Q3: Combien d'instances ?</h4>
+                    <p><strong>74,003 instances</strong> (zones de recensement géographiques)</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--primary-orange); margin-bottom: 10px;">Q4: Performances des modèles ?</h4>
+                    <p><strong>Random Forest :</strong> 87% Accuracy, AUC = 0.92 (Meilleur)</p>
+                    <p><strong>Gradient Boosting :</strong> 86% Accuracy, AUC = 0.91</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 style="color: var(--primary-orange); margin-bottom: 10px;">Q5: Variables les plus importantes ?</h4>
+                    <p>1. IncomePerCap (0.45) | 2. Professional (0.12) | 3. Poverty (0.09)</p>
+                </div>
+            </div>
+
+            <!-- Galerie d'images Partie 1 -->
+            <div class="gallery-section">
+                <div class="gallery-header">
+                    <h3 class="gallery-title"><i class="fas fa-images"></i> Graphiques Générés</h3>
+                    <span class="gallery-count" id="partie1-count">0 images</span>
+                </div>
+                <div class="gallery-grid" id="gallery-partie1">
+                    <div class="gallery-loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Chargement des images...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARTIE 2 PAGE -->
+        <div class="page" id="page-partie2">
+            <div class="page-header">
+                <h2><i class="fas fa-gas-pump"></i> Partie 2: Régression Auto-MPG</h2>
+                <p>Résultats et réponses aux questions du TP</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-question-circle"></i> Questions & Réponses</h3>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 10px;">Q1: Influence du paramètre k dans KNN ?</h4>
+                    <p>k optimal = 6 avec R²=0.87 après normalisation. k faible = surapprentissage, k élevé = sous-apprentissage.</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 10px;">Q2: Impact de la normalisation ?</h4>
+                    <p>R² passe de 0.76 à 0.87 (+14.5%), MAE de 3.8 à 2.5 MPG (-34.2%). La normalisation est cruciale pour KNN.</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 10px;">Q3: Meilleur modèle ?</h4>
+                    <p><strong>Gradient Boosting :</strong> R²=0.88, MAE=2.3 MPG (learning_rate=0.1, n_estimators=150)</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 10px;">Q4: Variables les plus corrélées ?</h4>
+                    <p>Weight (r=-0.83) | Displacement (r=-0.80) | Horsepower (r=-0.78)</p>
+                </div>
+            </div>
+
+            <!-- Galerie d'images Partie 2 -->
+            <div class="gallery-section">
+                <div class="gallery-header">
+                    <h3 class="gallery-title"><i class="fas fa-images"></i> Graphiques Générés</h3>
+                    <span class="gallery-count" id="partie2-count">0 images</span>
+                </div>
+                <div class="gallery-grid" id="gallery-partie2">
+                    <div class="gallery-loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Chargement des images...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARTIE 3 PAGE -->
+        <div class="page" id="page-partie3">
+            <div class="page-header">
+                <h2><i class="fas fa-home"></i> Partie 3: Régression Housing</h2>
+                <p>Résultats et réponses aux questions du TP</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-question-circle"></i> Questions & Réponses</h3>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-green); margin-bottom: 10px;">Q1: Description du dataset ?</h4>
+                    <p>California Housing : 20,640 observations, 8 features + 1 cible (prix). Source : recensement 1990.</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-green); margin-bottom: 10px;">Q2: Méthodologie ?</h4>
+                    <p>Exploration → Préparation (80/20) → Modélisation (10 algos) → Optimisation GridSearchCV → Évaluation</p>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--accent-green); margin-bottom: 10px;">Q3: Meilleur modèle ?</h4>
+                    <p><strong>Random Forest :</strong> R²=0.82, MAE=$35,000 (n_estimators=200, max_depth=20)</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 style="color: var(--accent-green); margin-bottom: 10px;">Q4: Variables importantes ?</h4>
+                    <p>MedInc (0.52) | Latitude (0.12) | Longitude (0.11) | AveRooms (0.08)</p>
+                </div>
+            </div>
+
+            <!-- Galerie d'images Partie 3 -->
+            <div class="gallery-section">
+                <div class="gallery-header">
+                    <h3 class="gallery-title"><i class="fas fa-images"></i> Graphiques Générés</h3>
+                    <span class="gallery-count" id="partie3-count">0 images</span>
+                </div>
+                <div class="gallery-grid" id="gallery-partie3">
+                    <div class="gallery-loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Chargement des images...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREDICT CENSUS PAGE -->
+        <div class="page" id="page-predict-census">
+            <div class="page-header">
+                <h2><i class="fas fa-dollar-sign"></i> Prédiction Classification Revenu</h2>
+                <p>Prédire si le revenu d'une zone est > 50K$ ou ≤ 50K$</p>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <span>Entrez les caractéristiques démographiques de la zone pour prédire la classe de revenu</span>
+            </div>
+
+            <div class="card">
+                <form id="census-form">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-users"></i> Démographie</h4>
+                            <div class="form-group">
+                                <label>Population Totale</label>
+                                <input type="number" id="total_pop" value="5000" min="100" max="50000">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>% Hommes</label>
+                                <span class="slider-value" id="men-value">50%</span>
+                                <input type="range" id="men" min="0" max="100" value="50" oninput="updateSlider('men')">
+                            </div>
+                            <div class="form-group">
+                                <label>Revenu par Habitant ($)</label>
+                                <input type="number" id="income_per_cap" value="25000" min="10000" max="100000">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-briefcase"></i> Économie</h4>
+                            <div class="form-group slider-container">
+                                <label>Taux de Pauvreté (%)</label>
+                                <span class="slider-value" id="poverty-value">15%</span>
+                                <input type="range" id="poverty" min="0" max="50" value="15" oninput="updateSlider('poverty')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>% Professionnels</label>
+                                <span class="slider-value" id="professional-value">30%</span>
+                                <input type="range" id="professional" min="0" max="80" value="30" oninput="updateSlider('professional')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Taux de Chômage (%)</label>
+                                <span class="slider-value" id="unemployment-value">5%</span>
+                                <input type="range" id="unemployment" min="0" max="30" value="5" oninput="updateSlider('unemployment')">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-car"></i> Transport</h4>
+                            <div class="form-group slider-container">
+                                <label>% Voiture</label>
+                                <span class="slider-value" id="drive-value">85%</span>
+                                <input type="range" id="drive" min="50" max="100" value="85" oninput="updateSlider('drive')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Temps Trajet (min)</label>
+                                <span class="slider-value" id="mean_commute-value">25</span>
+                                <input type="range" id="mean_commute" min="10" max="60" value="25" oninput="updateSlider('mean_commute')">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Prédire la Classe de Revenu
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-container" id="census-result">
+                <div class="result-main" id="census-result-main">
+                    <div class="result-icon">💰</div>
+                    <div class="result-value" id="census-result-value">-</div>
+                    <div class="result-label" id="census-result-label">Classe de Revenu</div>
+                </div>
+                <div class="result-details">
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="census-confidence">-</div>
+                        <div class="result-detail-label">Confiance</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="census-prob-low">-</div>
+                        <div class="result-detail-label">P(≤ 50K$)</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="census-prob-high">-</div>
+                        <div class="result-detail-label">P(> 50K$)</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4 class="chart-title"><i class="fas fa-chart-bar"></i> Distribution des Probabilités</h4>
+                    <canvas id="census-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREDICT AUTO PAGE -->
+        <div class="page" id="page-predict-auto">
+            <div class="page-header">
+                <h2><i class="fas fa-car"></i> Prédiction Consommation Auto</h2>
+                <p>Prédire la consommation de carburant en Miles Per Gallon (MPG)</p>
+            </div>
+
+            <div class="card">
+                <form id="auto-form">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-cogs"></i> Moteur</h4>
+                            <div class="form-group">
+                                <label>Nombre de Cylindres</label>
+                                <select id="cylinders">
+                                    <option value="3">3 cylindres</option>
+                                    <option value="4" selected>4 cylindres</option>
+                                    <option value="5">5 cylindres</option>
+                                    <option value="6">6 cylindres</option>
+                                    <option value="8">8 cylindres</option>
+                                </select>
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Cylindrée (cu.in)</label>
+                                <span class="slider-value" id="displacement-value">150</span>
+                                <input type="range" id="displacement" min="50" max="500" value="150" oninput="updateSlider('displacement')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Puissance (HP)</label>
+                                <span class="slider-value" id="horsepower-value">100</span>
+                                <input type="range" id="horsepower" min="40" max="250" value="100" oninput="updateSlider('horsepower')">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-weight-hanging"></i> Caractéristiques</h4>
+                            <div class="form-group slider-container">
+                                <label>Poids (lbs)</label>
+                                <span class="slider-value" id="weight-value">3000</span>
+                                <input type="range" id="weight" min="1500" max="5500" value="3000" oninput="updateSlider('weight')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Accélération (0-60 sec)</label>
+                                <span class="slider-value" id="acceleration-value">15</span>
+                                <input type="range" id="acceleration" min="8" max="25" value="15" step="0.5" oninput="updateSlider('acceleration')">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-calendar"></i> Autres</h4>
+                            <div class="form-group slider-container">
+                                <label>Année du Modèle (19XX)</label>
+                                <span class="slider-value" id="model_year-value">76</span>
+                                <input type="range" id="model_year" min="70" max="82" value="76" oninput="updateSlider('model_year')">
+                            </div>
+                            <div class="form-group">
+                                <label>Origine</label>
+                                <select id="origin">
+                                    <option value="1">USA</option>
+                                    <option value="2">Europe</option>
+                                    <option value="3">Japon</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-tachometer-alt"></i> Prédire la Consommation
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-container" id="auto-result">
+                <div class="result-main info" id="auto-result-main">
+                    <div class="result-icon">🚗</div>
+                    <div class="result-value" id="auto-result-value">-</div>
+                    <div class="result-label">Miles Per Gallon (MPG)</div>
+                </div>
+                <div class="result-details">
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="auto-l100km">-</div>
+                        <div class="result-detail-label">L/100km</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="auto-category">-</div>
+                        <div class="result-detail-label">Catégorie</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="auto-cost">-</div>
+                        <div class="result-detail-label">Coût/an*</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4 class="chart-title"><i class="fas fa-chart-line"></i> Comparaison avec les Moyennes</h4>
+                    <canvas id="auto-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREDICT HOUSING PAGE -->
+        <div class="page" id="page-predict-housing">
+            <div class="page-header">
+                <h2><i class="fas fa-building"></i> Prédiction Prix Immobilier</h2>
+                <p>Prédire le prix médian des maisons en Californie</p>
+            </div>
+
+            <div class="card">
+                <form id="housing-form">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-money-bill-wave"></i> Économie</h4>
+                            <div class="form-group slider-container">
+                                <label>Revenu Médian (×10K$)</label>
+                                <span class="slider-value" id="med_inc-value">5.0</span>
+                                <input type="range" id="med_inc" min="0.5" max="15" value="5" step="0.1" oninput="updateSlider('med_inc')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Population du Quartier</label>
+                                <span class="slider-value" id="population-value">1500</span>
+                                <input type="range" id="population" min="100" max="10000" value="1500" oninput="updateSlider('population')">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-home"></i> Propriété</h4>
+                            <div class="form-group slider-container">
+                                <label>Âge de la Maison (années)</label>
+                                <span class="slider-value" id="house_age-value">20</span>
+                                <input type="range" id="house_age" min="1" max="52" value="20" oninput="updateSlider('house_age')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Nombre Moyen de Pièces</label>
+                                <span class="slider-value" id="ave_rooms-value">6.0</span>
+                                <input type="range" id="ave_rooms" min="2" max="15" value="6" step="0.1" oninput="updateSlider('ave_rooms')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Nombre Moyen de Chambres</label>
+                                <span class="slider-value" id="ave_bedrms-value">1.5</span>
+                                <input type="range" id="ave_bedrms" min="0.5" max="5" value="1.5" step="0.1" oninput="updateSlider('ave_bedrms')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Occupation Moyenne</label>
+                                <span class="slider-value" id="ave_occup-value">3.0</span>
+                                <input type="range" id="ave_occup" min="1" max="10" value="3" step="0.1" oninput="updateSlider('ave_occup')">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Localisation</h4>
+                            <div class="form-group">
+                                <label>Ville</label>
+                                <select id="city" onchange="updateLocation()">
+                                    <option value="sf">San Francisco</option>
+                                    <option value="la">Los Angeles</option>
+                                    <option value="sd">San Diego</option>
+                                    <option value="sac">Sacramento</option>
+                                    <option value="custom">Personnalisé</option>
+                                </select>
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Latitude</label>
+                                <span class="slider-value" id="latitude-value">37.77</span>
+                                <input type="range" id="latitude" min="32.5" max="42" value="37.77" step="0.01" oninput="updateSlider('latitude')">
+                            </div>
+                            <div class="form-group slider-container">
+                                <label>Longitude</label>
+                                <span class="slider-value" id="longitude-value">-122.42</span>
+                                <input type="range" id="longitude" min="-124.5" max="-114" value="-122.42" step="0.01" oninput="updateSlider('longitude')">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-calculator"></i> Prédire le Prix
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-container" id="housing-result">
+                <div class="result-main success" id="housing-result-main">
+                    <div class="result-icon">🏠</div>
+                    <div class="result-value" id="housing-result-value">-</div>
+                    <div class="result-label">Prix Médian Estimé</div>
+                </div>
+                <div class="result-details">
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="housing-category">-</div>
+                        <div class="result-detail-label">Catégorie</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="housing-ratio">-</div>
+                        <div class="result-detail-label">Prix/Revenu</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-value" id="housing-sqft">-</div>
+                        <div class="result-detail-label">Prix/sqft*</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h4 class="chart-title"><i class="fas fa-chart-bar"></i> Comparaison par Région</h4>
+                    <canvas id="housing-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARE PAGE -->
+        <div class="page" id="page-compare">
+            <div class="page-header">
+                <h2><i class="fas fa-balance-scale"></i> Comparaison des Modèles</h2>
+                <p>Vue d'ensemble des performances et caractéristiques</p>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Critère</th>
+                                <th>Census (Partie 1)</th>
+                                <th>Auto-MPG (Partie 2)</th>
+                                <th>Housing (Partie 3)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Type</strong></td>
+                                <td>Classification</td>
+                                <td>Régression</td>
+                                <td>Régression</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dataset</strong></td>
+                                <td>74,000 lignes</td>
+                                <td>398 lignes</td>
+                                <td>20,640 lignes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Features</strong></td>
+                                <td>29</td>
+                                <td>7</td>
+                                <td>8</td>
+                            </tr>
+                            <tr style="background: rgba(46,204,113,0.1);">
+                                <td><strong>🏆 Meilleur Algorithme</strong></td>
+                                <td><strong style="color: var(--primary-orange);">Random Forest</strong></td>
+                                <td><strong style="color: var(--accent-blue);">Gradient Boosting</strong></td>
+                                <td><strong style="color: var(--accent-green);">Random Forest</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Meilleur Score</strong></td>
+                                <td><strong>87% Accuracy</strong></td>
+                                <td><strong>R² = 0.88</strong></td>
+                                <td><strong>R² = 0.82</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hyperparamètres</strong></td>
+                                <td>n_estimators=200, max_features=sqrt</td>
+                                <td>learning_rate=0.1, n_estimators=150</td>
+                                <td>n_estimators=200, max_depth=20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h4 class="chart-title"><i class="fas fa-chart-bar"></i> Comparaison des Scores</h4>
+                <canvas id="compare-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="page" id="page-about">
+            <div class="page-header">
+                <h2><i class="fas fa-info-circle"></i> À Propos du Projet</h2>
+                <p>TP2 - Implémentation et Déploiement des Modèles ML</p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">🎓 Contexte du Projet</h3>
+                <p>Ce projet a été réalisé dans le cadre du <strong>TP2 - Introduction à l'Intelligence Artificielle</strong>.</p>
+                <br>
+                <p><strong>Développé par :</strong> NOSSUPUWO Olive</p>
+                <p><strong>Date :</strong> Février 2026</p>
+                <p><strong>Institution :</strong> École Normale Supérieure de Yaoundé</p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">🛠️ Technologies Utilisées</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="alert alert-info" style="margin: 0;"><i class="fab fa-python"></i> Python 3.9+</div>
+                    <div class="alert alert-success" style="margin: 0;"><i class="fas fa-flask"></i> Flask</div>
+                    <div class="alert alert-warning" style="margin: 0;"><i class="fas fa-brain"></i> scikit-learn</div>
+                    <div class="alert alert-info" style="margin: 0;"><i class="fas fa-chart-bar"></i> Chart.js</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">📈 Résultats Clés</h3>
+                <div class="stats-grid">
+                    <div class="stat-card orange">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-value">22</div>
+                        <div class="stat-label">Algorithmes Testés</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-value">29+</div>
+                        <div class="stat-label">Graphiques Créés</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-icon"><i class="fas fa-code"></i></div>
+                        <div class="stat-value">2500+</div>
+                        <div class="stat-label">Lignes de Code</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </button>
+
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+                <div class="chatbot-info">
+                    <h4>Assistant ML</h4>
+                    <span>En ligne • Prêt à vous aider</span>
+                </div>
+                <button class="chatbot-close" onclick="toggleChatbot()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="chat-message bot">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="message-bubble">
+                        Bonjour ! 👋 Je suis votre assistant ML. Comment puis-je vous aider avec vos prédictions ?
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-questions">
+                <span class="quick-question" onclick="askQuestion('Quels modèles ?')">Modèles ?</span>
+                <span class="quick-question" onclick="askQuestion('Comment utiliser ?')">Utilisation ?</span>
+                <span class="quick-question" onclick="askQuestion('Précision ?')">Précision ?</span>
+            </div>
+
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Tapez votre message..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Prédiction en cours...</div>
+    </div>
+
+    <script>
+        // ========== NAVIGATION ==========
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Close sidebar on mobile
+            if (window.innerWidth <= 1024) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // ========== SLIDERS ==========
+        function updateSlider(id) {
+            const slider = document.getElementById(id);
+            const valueSpan = document.getElementById(id + '-value');
+            let value = slider.value;
+
+            // Format based on slider type
+            if (['men', 'poverty', 'professional', 'unemployment', 'drive'].includes(id)) {
+                value += '%';
+            }
+
+            valueSpan.textContent = value;
+        }
+
+        // Initialize all sliders
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            updateSlider(slider.id);
+        });
+
+        // ========== LOCATION PRESETS ==========
+        function updateLocation() {
+            const city = document.getElementById('city').value;
+            const locations = {
+                'sf': { lat: 37.77, lng: -122.42 },
+                'la': { lat: 34.05, lng: -118.24 },
+                'sd': { lat: 32.72, lng: -117.16 },
+                'sac': { lat: 38.58, lng: -121.49 }
+            };
+
+            if (locations[city]) {
+                document.getElementById('latitude').value = locations[city].lat;
+                document.getElementById('longitude').value = locations[city].lng;
+                updateSlider('latitude');
+                updateSlider('longitude');
+            }
+        }
+
+        // ========== FORMS ==========
+        // Census Form
+        document.getElementById('census-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            showLoading();
+
+            const data = {
+                total_pop: parseInt(document.getElementById('total_pop').value),
+                men: parseFloat(document.getElementById('men').value),
+                women: 100 - parseFloat(document.getElementById('men').value),
+                hispanic: 10, white: 70, black: 15, native: 1, asian: 3, pacific: 0.5,
+                income_per_cap: parseInt(document.getElementById('income_per_cap').value),
+                poverty: parseFloat(document.getElementById('poverty').value),
+                child_poverty: parseFloat(document.getElementById('poverty').value) * 1.2,
+                professional: parseFloat(document.getElementById('professional').value),
+                service: 20, office: 25, construction: 10, production: 15,
+                drive: parseFloat(document.getElementById('drive').value),
+                carpool: 10, transit: 2, walk: 2, work_at_home: 5,
+                mean_commute: parseFloat(document.getElementById('mean_commute').value),
+                employed: 2000, private_work: 75, public_work: 20,
+                self_employed: 5, family_work: 0.5,
+                unemployment: parseFloat(document.getElementById('unemployment').value)
+            };
+
+            try {
+                const response = await fetch('/api/predict/census', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                hideLoading();
+
+                if (result.error) {
+                    alert('Erreur: ' + result.error);
+                    return;
+                }
+
+                // Display results
+                const resultContainer = document.getElementById('census-result');
+                resultContainer.classList.add('show');
+
+                const mainResult = document.getElementById('census-result-main');
+                mainResult.className = result.prediction === 1 ? 'result-main success' : 'result-main';
+
+                document.getElementById('census-result-value').textContent = result.class_label;
+                document.getElementById('census-confidence').textContent = result.confidence.toFixed(1) + '%';
+                document.getElementById('census-prob-low').textContent = (result.probability_low * 100).toFixed(1) + '%';
+                document.getElementById('census-prob-high').textContent = (result.probability_high * 100).toFixed(1) + '%';
+
+                // Update chart
+                updateCensusChart(result.probability_low * 100, result.probability_high * 100);
+
+            } catch (error) {
+                hideLoading();
+                alert('Erreur de connexion au serveur');
+            }
+        });
+
+        // Auto Form
+        document.getElementById('auto-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            showLoading();
+
+            const data = {
+                cylinders: parseInt(document.getElementById('cylinders').value),
+                displacement: parseFloat(document.getElementById('displacement').value),
+                horsepower: parseFloat(document.getElementById('horsepower').value),
+                weight: parseFloat(document.getElementById('weight').value),
+                acceleration: parseFloat(document.getElementById('acceleration').value),
+                model_year: parseInt(document.getElementById('model_year').value),
+                origin: parseInt(document.getElementById('origin').value)
+            };
+
+            try {
+                const response = await fetch('/api/predict/auto_mpg', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                hideLoading();
+
+                if (result.error) {
+                    alert('Erreur: ' + result.error);
+                    return;
+                }
+
+                // Display results
+                const resultContainer = document.getElementById('auto-result');
+                resultContainer.classList.add('show');
+
+                document.getElementById('auto-result-value').textContent = result.mpg.toFixed(1) + ' MPG';
+                document.getElementById('auto-l100km').textContent = result.l_100km.toFixed(1);
+                document.getElementById('auto-category').textContent = result.category;
+                document.getElementById('auto-cost').textContent = '$' + Math.round(10000 / result.mpg * 3.5);
+
+                // Update chart
+                updateAutoChart(result.mpg);
+
+            } catch (error) {
+                hideLoading();
+                alert('Erreur de connexion au serveur');
+            }
+        });
+
+        // Housing Form
+        document.getElementById('housing-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            showLoading();
+
+            const data = {
+                med_inc: parseFloat(document.getElementById('med_inc').value),
+                house_age: parseInt(document.getElementById('house_age').value),
+                ave_rooms: parseFloat(document.getElementById('ave_rooms').value),
+                ave_bedrms: parseFloat(document.getElementById('ave_bedrms').value),
+                population: parseInt(document.getElementById('population').value),
+                ave_occup: parseFloat(document.getElementById('ave_occup').value),
+                latitude: parseFloat(document.getElementById('latitude').value),
+                longitude: parseFloat(document.getElementById('longitude').value)
+            };
+
+            try {
+                const response = await fetch('/api/predict/housing', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                hideLoading();
+
+                if (result.error) {
+                    alert('Erreur: ' + result.error);
+                    return;
+                }
+
+                // Display results
+                const resultContainer = document.getElementById('housing-result');
+                resultContainer.classList.add('show');
+
+                document.getElementById('housing-result-value').textContent = '$' + Math.round(result.price).toLocaleString();
+                document.getElementById('housing-category').textContent = result.category;
+                document.getElementById('housing-ratio').textContent = result.price_to_income_ratio.toFixed(1) + 'x';
+
+                const sqft_estimate = data.ave_rooms * 180;
+                document.getElementById('housing-sqft').textContent = '$' + Math.round(result.price / sqft_estimate);
+
+                // Update chart
+                updateHousingChart(result.price);
+
+            } catch (error) {
+                hideLoading();
+                alert('Erreur de connexion au serveur');
+            }
+        });
+
+        // ========== CHARTS ==========
+        let censusChart, autoChart, housingChart, compareChart;
+
+        function updateCensusChart(probLow, probHigh) {
+            const ctx = document.getElementById('census-chart').getContext('2d');
+
+            if (censusChart) censusChart.destroy();
+
+            censusChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['≤ 50K$', '> 50K$'],
+                    datasets: [{
+                        data: [probLow, probHigh],
+                        backgroundColor: ['#FF6B35', '#2ECC71'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        function updateAutoChart(mpg) {
+            const ctx = document.getElementById('auto-chart').getContext('2d');
+
+            if (autoChart) autoChart.destroy();
+
+            autoChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Votre Voiture', 'Moyenne 70s', 'Moyenne 80s'],
+                    datasets: [{
+                        label: 'MPG',
+                        data: [mpg, 20, 30],
+                        backgroundColor: ['#4A90D9', '#FF6B35', '#2ECC71']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 50 }
+                    }
+                }
+            });
+        }
+
+        function updateHousingChart(price) {
+            const ctx = document.getElementById('housing-chart').getContext('2d');
+
+            if (housingChart) housingChart.destroy();
+
+            housingChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Votre Prédiction', 'San Francisco', 'Los Angeles', 'San Diego'],
+                    datasets: [{
+                        label: 'Prix ($)',
+                        data: [price, 650000, 500000, 450000],
+                        backgroundColor: ['#2ECC71', '#FF6B35', '#4A90D9', '#F39C12']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // Initialize compare chart
+        function initCompareChart() {
+            const ctx = document.getElementById('compare-chart');
+            if (!ctx) return;
+
+            compareChart = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Census', 'Auto-MPG', 'Housing'],
+                    datasets: [{
+                        label: 'Score (%)',
+                        data: [87, 88, 82],
+                        backgroundColor: ['#FF6B35', '#4A90D9', '#2ECC71']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        }
+
+        // ========== CHATBOT ==========
+        function toggleChatbot() {
+            document.getElementById('chatbot-window').classList.toggle('open');
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendChatMessage();
+        }
+
+        function handleChatKeypress(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const result = await response.json();
+                addChatMessage(result.response, 'bot');
+            } catch (error) {
+                addChatMessage('Désolé, une erreur est survenue.', 'bot');
+            }
+        }
+
+        function addChatMessage(message, type) {
+            const container = document.getElementById('chatbot-messages');
+            const icon = type === 'bot' ? 'robot' : 'user';
+
+            container.innerHTML += `
+                <div class="chat-message ${type}">
+                    <div class="message-avatar"><i class="fas fa-${icon}"></i></div>
+                    <div class="message-bubble">${message}</div>
+                </div>
+            `;
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ========== LOADING ==========
+        function showLoading() {
+            document.getElementById('loading').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('show');
+        }
+
+        // ========== IMAGE GALLERY ==========
+        async function loadGallery(partie) {
+            const galleryId = `gallery-${partie}`;
+            const countId = `${partie}-count`;
+            const gallery = document.getElementById(galleryId);
+            const countEl = document.getElementById(countId);
+
+            if (!gallery) return;
+
+            try {
+                const response = await fetch(`/api/images/${partie}`);
+                const data = await response.json();
+
+                if (data.images && data.images.length > 0) {
+                    countEl.textContent = `${data.count} images`;
+
+                    gallery.innerHTML = data.images.map(img => `
+                        <div class="gallery-item" onclick="openImageModal('/images/${img}')">
+                            <img src="/images/${img}" alt="${img}" loading="lazy">
+                            <div class="gallery-item-title">${formatImageName(img)}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    gallery.innerHTML = `
+                        <div class="gallery-empty">
+                            <i class="fas fa-image"></i>
+                            <p>Aucune image trouvée</p>
+                            <p style="font-size: 0.85rem;">Exécutez le script Python correspondant pour générer les graphiques</p>
+                        </div>
+                    `;
+                    countEl.textContent = '0 images';
+                }
+            } catch (error) {
+                console.error('Erreur chargement images:', error);
+                gallery.innerHTML = `
+                    <div class="gallery-empty">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Erreur de chargement</p>
+                    </div>
+                `;
+            }
+        }
+
+        function formatImageName(filename) {
+            // Retire l'extension et formate le nom
+            return filename
+                .replace('.png', '')
+                .replace(/_/g, ' ')
+                .replace(/^\d+\s*/, '')
+                .split(' ')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ');
+        }
+
+        function openImageModal(src) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            modalImg.src = src;
+            modal.classList.add('show');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.remove('show');
+        }
+
+        // Fermer le modal en cliquant en dehors de l'image
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('image-modal');
+            if (e.target === modal) {
+                closeImageModal();
+            }
+        });
+
+        // Fermer le modal avec Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initCompareChart();
+
+            // Charger les galeries d'images
+            loadGallery('partie1');
+            loadGallery('partie2');
+            loadGallery('partie3');
+        });
+    </script>
+
+    <!-- Modal pour afficher les images en grand -->
+    <div class="image-modal" id="image-modal" onclick="closeImageModal()">
+        <span class="image-modal-close" onclick="closeImageModal()">&times;</span>
+        <img id="modal-image" src="" alt="Image agrandie">
+    </div>
+</body>
+</html>
